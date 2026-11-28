@@ -1,90 +1,62 @@
-# SaaS Dashboard — React
+# SaaS Dashboard — React and TypeScript
 
-A React 18 frontend demonstration for a tenant-aware SaaS API. The dashboard includes a property view and UI entry points for AI chat, document processing, and ticket suggestions.
+A portfolio repository containing a React 18 dashboard, an AI chat interface, and a separate React + TypeScript starter.
 
-> This is an independent portfolio demonstration. It is not employer or client source code.
+> These are independent portfolio demonstrations, not employer or client source code.
 
-## Features
+## Projects
+
+### 1. React dashboard (JavaScript)
+
+Located in `src/`.
 
 - React functional components and Hooks.
 - Property listing and creation UI.
 - Axios-based API communication.
-- Tenant context header for local demonstration.
-- AI chat interface.
-- Document processing interface.
-- AI ticket suggestion interface.
+- AI chat, document processing and ticket suggestion UI.
 - Bootstrap-based responsive layout.
 
-## Technology
+### 2. React + TypeScript dashboard
 
-- React 18
-- JavaScript
-- Axios
-- Bootstrap 5
-- Create React App
-- ASP.NET Core API (companion project)
+Located in `typescript-dashboard/`.
 
-## Related project
+- Vite + React + TypeScript.
+- Strict TypeScript configuration.
+- Typed project model and status filtering.
+- Responsive dashboard layout.
 
-Backend API: https://github.com/Gautam-Vatsam/multitenant-saas-api
-
-The frontend expects the API to expose the routes used by the components. Review the API controller contracts if you change either side.
-
-## Run locally
-
-Prerequisites:
-
-- Node.js and npm
-- .NET 8 SDK for the companion API
-
-Install frontend dependencies:
+Run it:
 
 ```bash
+cd typescript-dashboard
 npm install
+npm run dev
 ```
 
-Start the backend API separately, then run:
+Build it:
 
 ```bash
-npm start
+npm run build
 ```
 
-The development server starts on the URL printed by Create React App (normally http://localhost:3000).
+This is a starter UI with sample data; API integration, authentication, routing and automated tests remain future work.
 
-The package proxy currently targets `http://localhost:5001`. Update it to match the API's actual local HTTP address if needed.
+## AI chatbot
 
-## Configuration and tenant safety
+The existing [Ask Gautam AI component](src/components/AIChat.jsx) demonstrates a React chat interface calling the companion ASP.NET Core AI endpoint. The dedicated standalone chatbot architecture is documented in [document-processor/Samples/AskGautamAI](https://github.com/Gautam-Vatsam/document-processor/tree/main/Samples/AskGautamAI).
 
-The current sample uses a fixed demo tenant identifier in the UI. This is only for local demonstration. A real application must derive the active tenant from an authenticated session and enforce tenant membership on the backend. Never treat a browser-controlled tenant header as authorization.
+## Related backend
 
-Do not place API keys or other secrets in React environment variables that are bundled into the browser.
+[Multi-Tenant SaaS API](https://github.com/Gautam-Vatsam/multitenant-saas-api)
 
-## Project structure
+The frontend expects the API routes used by the components. Review the API controller contracts when changing either side.
 
-```text
-src/
-  components/
-    AIChat.jsx
-    DocumentProcessor.jsx
-    AITicketSuggestion.jsx
-  App.js
-  App.css
-  index.js
-public/
-  index.html
-```
+## Security
 
-## Quality checklist
-
-Before production use, add:
-
-- Component and integration tests.
-- Authentication and protected routes.
-- A centralized API client and error handling.
-- Loading, empty, and retry states for each feature.
-- Accessible labels, keyboard navigation, and focus states.
-- Environment-specific API configuration.
-- A production build and deployment workflow.
+- The demo tenant header is not authorization.
+- Derive tenant membership from the authenticated identity on the backend.
+- Never bundle model-provider keys into frontend code.
+- Add authentication, request validation, rate limiting and error handling before production use.
 
 ## Maintainer
 
