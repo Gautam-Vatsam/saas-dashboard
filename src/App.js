@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -133,6 +133,9 @@ function App() {
             <button
               className={`nav-link ${activeTab === t.key ? 'active' : ''}`}
               onClick={() => setActiveTab(t.key)}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === t.key}
             >
               {t.label}
             </button>
@@ -141,10 +144,6 @@ function App() {
       </ul>
 
       {renderTab()}
-
-      <footer className="mt-5 text-muted text-center small">
-        Built with React + ASP.NET Core 8 &bull; AI via Azure OpenAI &bull; Tenant-scoped via X-Client-ID
-      </footer>
     </div>
   );
 }
