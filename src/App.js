@@ -144,6 +144,10 @@ function App() {
       </ul>
 
       {renderTab()}
+
+      <footer className="mt-5 text-muted text-center small">
+        Built with React + ASP.NET Core 8 &bull; AI via Azure OpenAI &bull; Tenant-scoped via X-Client-ID
+      </footer>
     </div>
   );
 }
